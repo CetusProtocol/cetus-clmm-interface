@@ -29,7 +29,7 @@ module vaults::vaults {
 
 
     /// Package verison which is need update when upgrade package
-    const VERSION: u64 = 16;
+    const VERSION: u64 = 18;
 
     /// the denominator of `Vault` protocol_fee.
     const PROTOCOL_FEE_DENOMINATOR: u64 = 10000;

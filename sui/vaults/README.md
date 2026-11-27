@@ -84,6 +84,10 @@ the_liquidity_give_to_user = total_liqudity_in_vault_position * the_lp_amount_us
 
 ## ChangeLog
 
+### Mainnet V18 · 2026-11-27
+
+- Record the mainnet V18 package and its Farming V12, CLMM V16, and MoveSTL V6 linkage. Public function signatures are unchanged. [Upgrade transaction](https://suivision.xyz/txblock/9hWN5UE8XufrrMV8cpT8qtURQJjPA8canJD6JRQFwDK1)
+
 1. Fix bug
    Tue, 11 Jun 2024 18:28:08 +0800
 

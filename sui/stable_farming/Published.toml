@@ -4,6 +4,6 @@
 
 [published.mainnet]
 chain-id = "35834a8a"
-published-at = "0xb82b201315c2fec604e55f48cc83959e509322d123b85bc918f34f12994eaecd"
+published-at = "0x024cde9e2ccad51aa5026dd98e02058abd4e4d701736dfad2e6f6a0f15164817"
 original-id = "0x11ea791d82b5742cc8cab0bf7946035c97d9001d7c3803a93f119753da66f526"
-version = 11
+version = 12

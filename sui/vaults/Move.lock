@@ -4,18 +4,6 @@
 [move]
 version = 4
 
-[pinned.mainnet.CetusClmm]
-source = { git = "https://github.com/CetusProtocol/cetus-contracts.git", subdir = "packages/cetus_clmm", rev = "e2af5950cd1819cb58772b0739ba7ece3c1619f9" }
-use_environment = "mainnet"
-manifest_digest = "1E932E9C4C15B3E671C5AACEE3107A26421CD5F431977EB48BE64EF5BE1AD9CA"
-deps = { IntegerMate = "IntegerMate", MoveSTL = "MoveSTL", std = "MoveStdlib", sui = "Sui" }
-
-[pinned.mainnet.Farming]
-source = { git = "https://github.com/CetusProtocol/cetus-clmm-interface.git", subdir = "sui/stable_farming", rev = "89ee106878d42133b3c121e4113c5c3ef01fa5bc" }
-use_environment = "mainnet"
-manifest_digest = "261273A43635775D5ACF495463EC2AB567360BCD8313AF2AC951552B112B2DD0"
-deps = { cetusclmm = "CetusClmm", std = "MoveStdlib", sui = "Sui" }
-
 [pinned.mainnet.IntegerMate]
 source = { git = "https://github.com/CetusProtocol/integer-mate.git", subdir = ".", rev = "09a12d9b171122883d9350039d4ed6e8400033b9" }
 use_environment = "mainnet"
@@ -29,7 +17,7 @@ manifest_digest = "E41BBD67BE8940D26C79D78B028477EF5B33BA217A1282C78ACB344CF8A5E
 deps = { std = "MoveStdlib", sui = "Sui" }
 
 [pinned.mainnet.MoveStdlib]
-source = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/move-stdlib", rev = "2a0becb2fcc6989e492981104af67f62f2c9511a" }
+source = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/move-stdlib", rev = "e6f43880f4b65e2c1f0397583a9690b4b22c9223" }
 use_environment = "mainnet"
 manifest_digest = "C4FE4C91DE74CBF223B2E380AE40F592177D21870DC2D7EB6227D2D694E05363"
 deps = {}
@@ -53,7 +41,7 @@ manifest_digest = "3D2B5BBF2058F3C9DCA3527CC2486C518124687B60479CA9875E5475652B7
 deps = { Sui = "Sui_1", WormholeSimpleMajority = "WormholeSimpleMajority" }
 
 [pinned.mainnet.Sui]
-source = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "2a0becb2fcc6989e492981104af67f62f2c9511a" }
+source = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "e6f43880f4b65e2c1f0397583a9690b4b22c9223" }
 use_environment = "mainnet"
 manifest_digest = "CD547CB1ACCE0880C835DAED2D8FFCB91D56C833AE5240D3AA5B918398263195"
 deps = { MoveStdlib = "MoveStdlib" }
@@ -76,8 +64,20 @@ use_environment = "mainnet"
 manifest_digest = "0D766A0380B75080707CFA6099AF469A2E502B0D9DC334A9E9983B391C5555D9"
 deps = { Sui = "Sui_1" }
 
+[pinned.mainnet.cetusclmm]
+source = { local = "../cetus_clmm" }
+use_environment = "mainnet"
+manifest_digest = "80C36329693A915DCB2833E5B20AC6DC52D1C6434C21245CB7FB70B39D2956FA"
+deps = { integer_mate = "IntegerMate", move_stl = "MoveSTL", std = "MoveStdlib", sui = "Sui" }
+
+[pinned.mainnet.farming]
+source = { local = "../stable_farming" }
+use_environment = "mainnet"
+manifest_digest = "D40EA9280575DD25ED1D91D7E80ED1C63E26E8D158E1F25EE476AC60B52D211A"
+deps = { cetus_clmm = "cetusclmm", integer_mate = "IntegerMate", move_stl = "MoveSTL", std = "MoveStdlib", sui = "Sui" }
+
 [pinned.mainnet.vaults]
 source = { root = true }
 use_environment = "mainnet"
-manifest_digest = "1FE5406E47ED653CC87016C2DA2840B327E429A60480FBB5018A94DEE990990E"
-deps = { cetus_clmm = "CetusClmm", farming = "Farming", integer_mate = "IntegerMate", move_stl = "MoveSTL", pyth = "Pyth", pyth_pro_compatible = "PythProCompatible", std = "MoveStdlib", sui = "Sui" }
+manifest_digest = "71D8878C49951D449385C9CEB19D87A0984F9D477B3239FCDF4070887F6662A7"
+deps = { cetus_clmm = "cetusclmm", farming = "farming", integer_mate = "IntegerMate", move_stl = "MoveSTL", pyth = "Pyth", pyth_pro_compatible = "PythProCompatible", std = "MoveStdlib", sui = "Sui" }

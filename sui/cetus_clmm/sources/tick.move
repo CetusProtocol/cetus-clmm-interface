@@ -239,4 +239,12 @@ module cetusclmm::tick {
         };
         skip_list::insert(&mut manager.ticks, score, tick);
     }
+
+    public fun bitmap_mode(_manager: &TickManager): u8 {
+        abort 0
+    }
+
+    public fun bitmap_status(_manager: &TickManager): (u8, u64, u64, OptionU64, u8, u64) {
+        abort 0
+    }
 }

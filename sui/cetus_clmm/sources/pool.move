@@ -20,6 +20,7 @@ module cetusclmm::pool {
     use sui::package::Publisher;
 
     use integer_mate::i32::{I32};
+    use move_stl::option_u64::OptionU64;
 
     use cetusclmm::config::GlobalConfig;
     use cetusclmm::partner::Partner;
@@ -280,6 +281,22 @@ module cetusclmm::pool {
         ref_amount: u64,
         vault_a_amount: u64,
         vault_b_amount: u64,
+    }
+
+    struct BitmapMigrationEvent has copy, drop {
+        pool_id: ID,
+        executor: address,
+        operation: vector<u8>,
+        format_version: u64,
+        min_score: u64,
+        max_score: u64,
+        stride: u64,
+        mode: u8,
+        snapshot_size: u64,
+        indexed_size: u64,
+        cursor: OptionU64,
+        cleanup_level: u8,
+        cleanup_word_index: u64,
     }
 
     // === public friend Functions ===
@@ -1206,5 +1223,127 @@ module cetusclmm::pool {
             clock,
             ctx
         )
+    }
+
+    public fun bitmap_status<CoinTypeA, CoinTypeB>(_pool: &Pool<CoinTypeA, CoinTypeB>): (u8, u64, u64, OptionU64, u8, u64) {
+        abort 0
+    }
+
+    public fun bitmap_begin<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_migrate_batch<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _limit: u64,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_finalize<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_cancel_begin<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_cancel_batch<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _limit: u64,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_cancel_finish<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_repair_begin<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_repair_clear_batch<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _limit: u64,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_repair_clear_finish<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_repair_build_batch<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _limit: u64,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_repair_finalize<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_repair_restart<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_migrate_atomic<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _max_ticks: u64,
+        _ctx: &TxContext,
+    ) {
+        abort 0
+    }
+
+    public fun bitmap_repair_atomic<CoinTypeA, CoinTypeB>(
+        _config: &GlobalConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB>,
+        _max_ticks: u64,
+        _ctx: &TxContext,
+    ) {
+        abort 0
     }
 }
