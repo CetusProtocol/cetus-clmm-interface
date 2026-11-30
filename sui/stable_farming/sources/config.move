@@ -13,7 +13,7 @@ module farming::config {
     const ACL_POOL_MANAGER: u8 = 0;
     const ACL_REWARDER_MANAGER: u8 = 1;
 
-    const VERSION: u64 = 1;
+    const VERSION: u64 = 12;
 
     // ========================= Errors ==========================
     const ENoPoolManagerPermission: u64 = 1;

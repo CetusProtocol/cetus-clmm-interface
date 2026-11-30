@@ -335,6 +335,14 @@ module cetusclmm::config {
         abort 0
     }
 
+    public fun check_bitmap_migration(_config: &GlobalConfig, _ctx: &TxContext) {
+        abort 0
+    }
+
+    public fun bitmap_migration_role(): u8 {
+        abort 0
+    }
+
     #[test_only]
     use sui::object;
     #[test_only]

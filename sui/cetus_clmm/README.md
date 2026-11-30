@@ -51,6 +51,13 @@ Replace `[LATEST_TAG]` with the latest tag from the releases page.
 
 > **Note**: Git tags may not always reflect the latest published versions. For the most up-to-date integration, Move Registry is recommended.
 
+## Changelog
+
+### Mainnet V16 · 2026-11-27
+
+- Add tick bitmap status and migration interfaces, including the migration event.
+- Record the mainnet V16 package, which links to MoveSTL V6. [Upgrade transaction](https://suivision.xyz/txblock/rcb6qN9evdcWiJ1KjfTLbeYkmDLfPwewS13zJ462E3K)
+
 ## Usage
 
 Cetus clmm interface is not complete(just have function definition), so it will fails when sui client check the code version. However, this does not affect its actual functionality. Therefore, we need to add a `--dependencies-are-root` during the build.

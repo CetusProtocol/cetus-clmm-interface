@@ -1,9 +1,13 @@
 [package]
 name = "farming"
 version = "1.2.0"
-published-at = "0xb5d821af5d3d4d40f1f1890502d73e3d7f61edb75e664ff8e827fa01a006f39f"
 
 [dependencies]
-cetus_clmm = { r.mvr = "@cetuspackages/clmm" }
+cetus_clmm = { local = "../cetus_clmm", rename-from = "cetusclmm" }
 move_stl = { r.mvr = "@cetuspackages/move-stl" }
 integer_mate = { r.mvr = "@cetuspackages/inter-mate" }
+
+[dep-replacements.mainnet]
+integer_mate = { git = "https://github.com/CetusProtocol/integer-mate.git", rev = "09a12d9b171122883d9350039d4ed6e8400033b9" }
+# Keep the public MoveSTL source pin until MVR supplies a Git reference for V6.
+move_stl = { git = "https://github.com/CetusProtocol/move-stl.git", rev = "0681fec63a310ae753d03a06f7c05d3e2925bb09" }

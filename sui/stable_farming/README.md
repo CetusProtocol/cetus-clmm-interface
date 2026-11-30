@@ -32,6 +32,12 @@ Replace `[LATEST_TAG]` with the latest tag from the releases page.
 
 > **Note**: For the latest published addresses, visit [Move Registry](https://www.moveregistry.com/package/@cetuspackages/farming)
 
+## Changelog
+
+### Mainnet V12 · 2026-11-27
+
+- Record the mainnet V12 package and its CLMM V16 and MoveSTL V6 linkage. Public function signatures are unchanged. [Upgrade transaction](https://suivision.xyz/txblock/AWF4aNjVxnqDf7STNmbQspMPHeW4WioZiXNj1bMdF3sA)
+
 ## 1. Key Structures
 
 - **RewarderManager**: Singleton that creates a global object when the contract is deployed, holds the rewarder balance, and manages multiple `Rewarder` information through LinkedTable.
@@ -308,7 +314,7 @@ public fun close_position_v2<CoinA, CoinB>(
 
    ```text
    package_id: 0x11ea791d82b5742cc8cab0bf7946035c97d9001d7c3803a93f119753da66f526
-   published_at: 0x7e4ca066f06a1132ab0499c8c0b87f847a0d90684afa902e52501a44dbd81992
+   published_at: 0x024cde9e2ccad51aa5026dd98e02058abd4e4d701736dfad2e6f6a0f15164817
 
    RewardManager: 0xe0e155a88c77025056da08db5b1701a91b79edb6167462f768e387c3ed6614d5
    GlobalConfig: 0x21215f2f6de04b57dd87d9be7bb4e15499aec935e36078e2488f36436d64996e
